@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- 지도 + 조이스틱(오른쪽 아래 겹침) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <WebView
+            android:id="@+id/web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.example.mockgps.JoystickView
+            android:id="@+id/joystick"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+
+        <TextView
+            android:id="@+id/speedLabel"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content" />
+
+        <SeekBar
+            android:id="@+id/speed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="100" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnStart" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="시작" />
+        <Button android:id="@+id/btnStop" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="정지" />
+        <Button android:id="@+id/btnDev" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="개발자 옵션" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+
+        <CheckBox android:id="@+id/chkEdit" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="경로 찍기" />
+        <CheckBox android:id="@+id/chkLoop" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="반복 재생" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnGpx" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="GPX 열기" />
+        <Button android:id="@+id/btnPlay" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="경로 재생" />
+        <Button android:id="@+id/btnClear" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="경로 지우기" />
+    </LinearLayout>
+</LinearLayout>

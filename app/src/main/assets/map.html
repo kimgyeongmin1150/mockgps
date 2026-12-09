@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html, body, #map { margin: 0; height: 100%; }</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+  // 지도 화면. 탭 좌표는 Android 쪽(MainActivity.Bridge)으로 넘기고,
+  // 현재 위치/경로는 Android 쪽에서 setPos/setRoute를 호출해 그린다.
+  const start = [37.5665, 126.9780];
+  const map = L.map('map').setView(start, 16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const me = L.circleMarker(start, {
+    radius: 8, color: '#fff', weight: 2, fillColor: '#1e88e5', fillOpacity: 1
+  }).addTo(map);
+  const line = L.polyline([], { color: '#e53935', weight: 4 }).addTo(map);
+  const dots = L.layerGroup().addTo(map);
+  let first = true;
+
+  map.on('click', e => Android.onMapClick(e.latlng.lat, e.latlng.lng));
+
+  function setPos(lat, lng, follow) {
+    me.setLatLng([lat, lng]);
+    if (first) { map.setView([lat, lng], 16); first = false; }
+    else if (follow) map.panTo([lat, lng], { animate: false });
+  }
+
+  function setRoute(pts) {
+    line.setLatLngs(pts);
+    dots.clearLayers();
+    if (pts.length <= 200) pts.forEach(p => L.circleMarker(p, { radius: 4, color: '#e53935' }).addTo(dots));
+  }
+
+  function fitRoute() {
+    if (line.getLatLngs().length > 1) map.fitBounds(line.getBounds(), { padding: [30, 30] });
+  }
+</script>
+</body>
+</html>
